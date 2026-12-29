@@ -36,6 +36,7 @@ public class Delivery {
 
     private List<Item> items = new ArrayList<>();
 
+    //Static Factory
     public static Delivery draft() {
         Delivery delivery = new Delivery();
         delivery.id = UUID.randomUUID();

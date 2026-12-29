@@ -1,7 +1,7 @@
 package com.algaworks.algadelivery.delivery.tracking.domain.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+//import lombok.AllArgsConstructor;
+//import lombok.Builder;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode
@@ -15,13 +15,13 @@ public class ContactPoint {
     private String name;
     private String phone;
 
-    public ContactPoint(String zipCode, String street, String number, String complement, String phone, String name) {
-        this.zipCode = zipCode;
-        this.street = street;
-        this.number = number;
-        this.complement = complement;
-        this.phone = phone;
-        this.name = name;
+    private ContactPoint(ContactPointBuilder builder) {
+        this.zipCode = builder.zipCode;
+        this.street = builder.street;
+        this.number = builder.number;
+        this.complement = builder.complement;
+        this.name = builder.name;
+        this.phone = builder.phone;
     }
 
     public static ContactPointBuilder builder(){
@@ -67,14 +67,7 @@ public class ContactPoint {
         }
 
         public ContactPoint build() {
-            return new ContactPoint(
-                    zipCode,
-                    street,
-                    number,
-                    complement,
-                    name,
-                    phone
-            );
+            return new ContactPoint(this);
         }
     }
 }

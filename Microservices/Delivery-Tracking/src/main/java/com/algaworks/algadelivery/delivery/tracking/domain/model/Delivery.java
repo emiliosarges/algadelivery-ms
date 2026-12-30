@@ -76,6 +76,18 @@ public class Delivery {
         calculateTotalItems();
     }
 
+    public void editPreparationDetails(PreparationDetails details) {
+        verifyIfCanBeEdited();
+
+        setSender(details.getSender());
+        setRecipient(details.getRecipient());
+        setDistanceFee(details.getDistanceFee());
+        setCourierPayout(details.getCourierPayout());
+
+        setExpectedDeliveryAt(OffsetDateTime.now().plus(details.getExpectedDeliveryTime()));
+        setTotalCost(this.getDistanceFee().add(this.getCourierPayout()));
+    }
+
     public void place() {
         verifyIfCanBePlaced();
         this.setStatus(DeliveryStatus.WATTING_FOR_COURIER);
@@ -106,6 +118,12 @@ public class Delivery {
         if (!isFilled()) {
             throw new DomainException();
         }
+        if (!getStatus().equals(DeliveryStatus.DRAFT)) {
+            throw new DomainException();
+        }
+    }
+
+    private void verifyIfCanBeEdited() {
         if (!getStatus().equals(DeliveryStatus.DRAFT)) {
             throw new DomainException();
         }

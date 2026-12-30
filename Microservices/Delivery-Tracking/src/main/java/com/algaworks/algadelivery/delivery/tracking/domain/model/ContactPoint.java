@@ -3,17 +3,19 @@ package com.algaworks.algadelivery.delivery.tracking.domain.model;
 //import lombok.AllArgsConstructor;
 //import lombok.Builder;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 
 @EqualsAndHashCode
+@Getter
 //@AllArgsConstructor
 //@Builder -> Fiz o builder na mão só por questões de fixação de aprendizado.
 public class ContactPoint {
-    private String zipCode;
-    private String street;
-    private String number;
-    private String complement;
-    private String name;
-    private String phone;
+    private final String zipCode;
+    private final String street;
+    private final String number;
+    private final String complement;
+    private final String name;
+    private final String phone;
 
     private ContactPoint(ContactPointBuilder builder) {
         this.zipCode = builder.zipCode;
